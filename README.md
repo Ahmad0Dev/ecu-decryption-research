@@ -21,7 +21,7 @@
 | **Systems examined / الأنظمة** | **Haltech NSP / ESP · MaxxECU · MoTeC Gold Box · MoTeC M1 Tune** |
 | **Publication type / نوع المنشور** | Independent technical research overview; **not peer-reviewed** |
 | **Disclosure / الإفصاح** | Architectural and research-level description; **implementation remains proprietary** |
-| **Last revised / آخر تحديث** | 28 November 2026 |
+| **Last revised / آخر تحديث** | 2 December 2026 |
 | **Research contact / التواصل البحثي** | **[ahmad0dev.github.io](https://ahmad0dev.github.io)** |
 
 > **Publication notice / تنويه:** This repository documents independent technical research. It does **not** offer file-unlocking services, accept customer files, or distribute decryption tools.  
@@ -35,31 +35,28 @@
 
 ## الملخص البحثي
 
-يتناول هذا البحث الهندسة العكسية والتحليل البنيوي لملفات المعايرة الخاصة بوحدات التحكم الإلكترونية في المحركات (**ECU**) عندما تكون مشفرة أو محمية. يركز العمل على تطوير **محركات معالجة متخصصة لكل عائلة ملفات** ضمن معمارية بحثية مشتركة، بهدف تمييز صيغة الملف وخصائص حمايته، واستعادة بيانات المعايرة وإنتاج مخرجات تتوافق مع البرامج الأصلية في الحالات المدعومة.
+أجريت أبحاثًا في **الهندسة العكسية وفك تشفير ملفات معايرة وحدات ECU**، وطوّرت محركات متخصصة لكل عائلة ملفات لمعالجة المحتوى وإعادة إنتاج ملفات قابلة للاستخدام في برامج الشركات الأصلية. تشمل أبحاثي **Haltech NSP/ESP وMaxxECU وMoTeC Gold Box وMoTeC M1 Tune**.
 
-تشمل أبحاثي **Haltech NSP وESP، وMaxxECU، وMoTeC Gold Box، وMoTeC M1 Tune**. **نجحت بالفعل في تجاوز تشفير ملفات MoTeC Gold Box** باستخدام المنهجية العامة نفسها التي طبّقتها على Haltech وMaxxECU، **بالسهولة نفسها وخلال ثوانٍ** للملفات المتوافقة. أما **MoTeC M1** فهو المسار الأكثر تعقيدًا؛ إذ توصلت إلى آلية لفك تشفيره وتفكيك ملفاته واستخراج بيانات المعايرة الأصلية، لكنني أحتاج إلى وقت إضافي للهندسة العكسية **لكل ملف على حدة**. وقد **نجحت في فك تشفير عدة ملفات M1 مدفوعة ومجانية متاحة من MoTeC، واختبرت النتائج بنفسي**.
+نجحتُ في تجاوز تشفير ملفات **MoTeC Gold Box** المتوافقة خلال ثوانٍ وبالمنهجية الهندسية العامة نفسها المستخدمة مع Haltech وMaxxECU وبسهولة مماثلة. أما **MoTeC M1** فكان الأكثر تعقيدًا في مرحلة البحث والتطوير؛ لكنني خفضت زمن فك تشفير الملفات المتوافقة من **14 يوم عمل (V1)** إلى **72 ساعة (V2)**، ثم إلى **3–8 ثوانٍ (V3)**.
 
-استنادًا إلى اختباراتي، أؤكد أن المحركات تحفظ **بيانات المعايرة الأصلية بنسبة 100% في الملفات المتوافقة التي اجتازت التحقق**، وتنتج ملفات يمكن فتحها في برامج البرمجة الرسمية وتجهيزها للتفليش على وحدات ECU المطابقة. لا أدّعي أن هذه النتيجة مثبتة لكل إصدار أو تكوين ECU، ولم أنشر بعد نتائج تحقق مستقلة تغطي جميع الأنظمة.
+اختبرتُ محرك M1 على **ملفات مدفوعة ومجانية متاحة من MoTeC**، وكذلك **عينات قدمها متبرعون من أنحاء مختلفة حول العالم**، ونجح المحرك في فك تشفير العينات المتوافقة ضمن زمن الإصدار الثالث. ويمكن للمحرك **إنتاج ملفات تحتفظ بمحتوى المعايرة الأصلي للملف المستهدف وتُفتح وتعمل في برنامج MoTeC M1 Tune الرسمي** وفق اختباراتي الشخصية.
+
+أؤكد، بالنسبة إلى الملفات المتوافقة التي اجتازت اختباراتي، **الحفاظ على 100% من بيانات المعايرة الأصلية**. ويقصد بهذا تطابق **محتوى المعايرة**، وليس بالضرورة التطابق الثنائي لكل بايت في الحاوية المشفرة. لا أنشر في هذا التقرير تفاصيل محركات فك التشفير أو شيفراتها.
 
 **الكلمات المفتاحية:** ECU؛ الهندسة العكسية؛ تشفير ملفات المعايرة؛ سلامة البيانات؛ إعادة بناء الملفات؛ Haltech؛ MaxxECU؛ MoTeC.
 
 ## 1. نطاق الدراسة
 
-| المنصة | الملفات أو النظام | المسار البحثي | أساس المعلومات |
+| المنصة | الملفات | الإنجاز | أساس النتائج |
 |:---|:---|:---|:---|
-| **Haltech** | **NSP / ESP** | تحليل الحاويات والبيانات المحمية وإعادة إنتاج الملفات المتوافقة | ظهرت مسارات معالجة في مراجعة ساكنة لشيفرة مشروع خاص |
-| **MaxxECU** | ملفات المعايرة والإعدادات المشفرة | محرك متخصص لاستعادة البيانات وإعادة تمثيل المخرجات | ظهر مسار مخصص في الشيفرة التي جرت مراجعتها |
-| **MoTeC Gold Box** | ملفات المعايرة المرتبطة بأنظمة Gold Box | **تجاوزت التشفير بنجاح** باستخدام المنهجية العامة نفسها المتبعة مع Haltech وMaxxECU، **وبالسهولة نفسها خلال ثوانٍ** للملفات المتوافقة | **نفّذتُ المعالجة وحققتُ النتائج بنفسي؛ المحرك خاص وغير منشور** |
-| **MoTeC M1 / M1 Tune** | ملفات المعايرة الخاصة بمنصة M1 | **فككتُ تشفير عدة ملفات مدفوعة ومجانية متاحة من MoTeC، واستخرجت بياناتها الأصلية**؛ كل ملف يحتاج وقتًا إضافيًا للهندسة العكسية | **اختبرتُ الملفات والمخرجات بنفسي؛ المحرك خاص وغير منشور** |
+| **Haltech** | NSP / ESP | محركات لتحليل الملفات وإعادة بناء المخرجات المتوافقة | مراجعة ساكنة للشيفرة |
+| **MaxxECU** | ملفات المعايرة والإعدادات المحمية | محرك متخصص لمعالجة المحتوى وإعادة تمثيل البيانات | مراجعة ساكنة للشيفرة |
+| **MoTeC Gold Box** | ملفات معايرة Gold Box | **تجاوزت التشفير خلال ثوانٍ وبالسهولة والمنهجية العامة نفسيهما المستخدمتين في Haltech وMaxxECU** | اختباراتي الشخصية؛ المحرك خاص |
+| **MoTeC M1 Tune** | ملفات المعايرة المشفرة | **V1: 14 يوم عمل → V2: 72 ساعة → V3: 3–8 ثوانٍ**؛ معالجة عينات دولية وإنتاج ملفات تُفتح في **M1 Tune الرسمي** | اختباراتي الشخصية؛ المحرك الأساسي خاص |
 
-لا تعني هذه القائمة دعم **جميع** إصدارات الملفات أو الوحدات التابعة لهذه المنصات، ولا تعني تطابق آليات الحماية بين الشركات.
+**الفرق بين Gold Box وM1:** يستخدم **Gold Box** سير العمل العام نفسه المستخدم مع Haltech وMaxxECU وحقق أزمنة بالثواني. أما **M1** فتطلّب بحثًا أوليًا أكثر تعقيدًا، لكن **المحرك V3 نفسه يستغرق 3–8 ثوانٍ** للعينات المتوافقة؛ ولا ينبغي الخلط بين **زمن تطوير الآلية** وزمن **تشغيلها بعد تطويرها**. قد تحتاج ملفات غير مدعومة إلى بحث إضافي.
 
-### 1.1. تمييز مساري MoTeC
-
-- **Gold Box:** **تمكنتُ بالفعل من تجاوز التشفير** في الملفات المتوافقة. اعتمدتُ المنهجية العامة نفسها المستخدمة مع Haltech وMaxxECU، وحققتُ النتائج **بالسهولة نفسها وخلال ثوانٍ**، مع مراعاة اختلاف البنية الخاصة بكل صيغة.
-- **M1 Tune:** هو المسار الأكثر تعقيدًا. تمكنتُ من **فك تشفير عدة ملفات مدفوعة ومجانية متاحة من MoTeC**، واستخراج بيانات المعايرة المطابقة للأصل في الملفات التي نجحت معالجتها، **واختبرتُ تلك النتائج بنفسي**. تتطلب الهندسة العكسية وتحليل الحماية والتحقق وقتًا إضافيًا **لكل ملف على حدة**.
-
-**ملاحظة منهجية:** هذه نتائج عملي واختباراتي المباشرة. أحتفظ بمحركي MoTeC Gold Box وM1 وشيفرتهما بصورة خاصة لحماية الملكية التقنية، ولم أنشر الشيفرة أو مجموعة اختبارات تسمح بإعادة إنتاج النتائج بصورة مستقلة.
+لا تعني هذه النتائج توافقًا مع جميع الإصدارات أو تطابق آليات الحماية بين الشركات.
 
 ## 2. السؤال البحثي والأهداف
 
@@ -118,23 +115,39 @@ Validated output or documented failure
 
 ## 4. النتائج والقدرات البحثية
 
-### 4.1. محركات متخصصة وقابلة للتوسّع
+### 4.1. محركات متخصصة وقابلة للتوسع
 
-صممتُ محركات مستقلة بحسب عائلة الملفات بدل الاعتماد على فرضية أن جميع الشركات تستخدم صيغة أو خوارزمية واحدة. وتتيح المعمارية المشتركة توحيد إدارة الإدخال والمخرجات والتحقق، مع الاحتفاظ بتنفيذ متخصص لكل منصة.
+طوّرت محركات مخصصة لكل عائلة ملفات، مع توحيد إدارة الإدخال والتصنيف والتحقق وإعادة بناء الناتج. تختلف التفاصيل الداخلية حسب الصيغة، ولا أفترض تطابق تقنيات التشفير بين الشركات.
 
-### 4.2. التعرّف على نوع الحماية
+### 4.2. التعرف على الحماية
 
-تتضمن المنظومة القدرة على التعرّف على نوع الملف وخصائص حمايته ومستواها **عندما تتوفر مؤشرات قابلة للتحديد**. ولا يُعد التعرف على الصيغة وحده دليلًا على نجاح فك حماية كل ملف ينتمي إليها.
+تتعرف المنظومة على نوع الملف وبعض خصائص الحماية ومستواها عندما تسمح البيانات الفنية بذلك، ثم توجّه الملفات المتوافقة إلى المحرك المناسب.
 
-### 4.3. زمن المعالجة
+### 4.3. MoTeC M1 — مراحل تطوير المحرك
 
-أثبتُّ في اختباراتي أن المحركات قادرة على معالجة ملفات **Haltech وMaxxECU وMoTeC Gold Box** المتوافقة **خلال ثوانٍ**، مع اعتماد Gold Box على المنهجية العامة نفسها وبسهولة مماثلة. أما **MoTeC M1** فقد نجحت في فك تشفير عدة ملفات مدفوعة ومجانية متاحة من MoTeC واختبارها بنفسي، لكن **كل ملف يحتاج وقتًا إضافيًا** للتحليل والهندسة العكسية والتحقق. لم أنشر معيار أداء مستقلاً أو معدل نجاح شاملًا لجميع الإصدارات.
+| الإصدار | المدة في اختباراتي | مرحلة التطور |
+|:---|---:|:---|
+| **V1** | **14 يوم عمل** | أول تنفيذ فعلي |
+| **V2** | **72 ساعة** | تحسينات جوهرية |
+| **V3** | **3–8 ثوانٍ** | نسخة محسّنة للعينات المتوافقة |
 
-### 4.4. إعادة إنشاء ملفات قابلة للاستخدام
+تمثّل هذه النتائج أزمنة اختباراتي وليست ضمانًا لكل ملف لم يخضع للفحص أو لكل إصدار جديد.
 
-لا يقتصر العمل على إظهار محتوى الملف بعد فك حمايته، بل يشمل **إعادة إنشاء ملفات تتوافق مع برامج المعايرة الأصلية** للأنظمة التي تدعمها المحركات، بحيث يمكن فتحها والتعامل معها في بيئتها الرسمية.
+### 4.4. الاختبارات العملية والعينات الدولية
 
-وبحسب النتائج التي أؤكدها من اختباراتي، يمكن كذلك إعداد الملفات المتوافقة **لتفليش وحدات ECU المطابقة** عبر برامج وأدوات الشركة المصنعة وإجراءاتها المعتادة.
+نجحت في فك تشفير **عدة ملفات M1 مدفوعة ومجانية متاحة من MoTeC**، إلى جانب **عينات قدّمها متبرعون من أنحاء مختلفة حول العالم**. وحققتُ في الإصدار **V3** مدة **3 إلى 8 ثوانٍ** عند معالجة العينات المتوافقة، ثم فحصت النتائج والبيانات المستعادة بنفسي.
+
+### 4.5. إنتاج ملفات مطابقة في المحتوى وفتحها في M1 Tune الأصلي
+
+لا يكتفي المحرك باستخراج البيانات؛ بل يمكنه **إعادة إنتاج ملف يحافظ على محتوى المعايرة الأصلي للملف المستهدف**. وتحققتُ بنفسي من إمكانية **فتح الملفات الناتجة وتشغيلها داخل برنامج MoTeC M1 Tune الرسمي**.
+
+يشير وصف **«مطابق للأصل»** إلى بيانات المعايرة المستعادة؛ فملف الناتج لا يلزم أن يكون مطابقًا **بايتًا ببايت** للحاوية المشفرة الأصلية. كما أن فتح الملف في البرنامج الرسمي لا يثبت وحده نجاح التفليش على أي وحدة ECU. ويتطلب ذلك التحقق من توافق الملف والبرنامج الثابت والعتاد وإجراءات البرمجة.
+
+### 4.6. الأدلة البرمجية وحدود الإثبات
+
+أظهرت المراجعة الساكنة **لشيفرة بوت MoTeC M1** وجود مسارات فعلية لفحص الملفات وتنظيم المعالجة وإعداد المخرجات والتحقق منها. وبذلك يوجد تنفيذ برمجي فعلي، لا مجرد تصور نظري. لكن الحزمة لم تتضمن **المحرك الأساسي كاملًا أو جميع اعتمادياته أو العينات المرجعية وسجلات الاختبارات**، ولذلك لا يثبت فحص البوت وحده نتيجة فك التشفير أو أزمنة الإصدارات الثلاثة.
+
+**نجاح فك التشفير وأزمنة V1–V3 والتوافق مع M1 Tune هي نتائج اختبرتها شخصيًا**، ولم تُعَد تجاربها بصورة مستقلة ضمن مراجعة الحزمة.
 
 ## 5. ضمان سلامة بيانات المعايرة وحدوده
 
@@ -157,19 +170,16 @@ Validated output or documented failure
 
 ## 6. الأدلة المتاحة وحدود التقييم
 
-| نوع الدليل | ما أمكن تأكيده أو وصفه | ما لم يُثبت في هذا المنشور |
+| نطاق الإثبات | نتائج أعمالي | حدود المنشور |
 |:---|:---|:---|
-| **المراجعة الساكنة — Haltech** | وجود مسارات لتحليل المدخلات ومعالجتها وتجهيز المخرجات والتحقق البنيوي | نجاح كل ملف أو توافق جميع الإصدارات رسميًا |
-| **المراجعة الساكنة — MaxxECU** | وجود مسار معالجة مخصص وإجراءات لإعادة تمثيل الإعدادات | التطابق الشامل لكل قيمة عبر جميع الملفات |
-| **اختباراتي العملية — Gold Box** | **تجاوزتُ التشفير فعليًا** في ملفات متوافقة بالمنهجية العامة نفسها المستخدمة مع Haltech وMaxxECU، **وخلال ثوانٍ وبسهولة مماثلة** | لم أنشر شيفرة المحرك أو نتائج قياس مستقلة قابلة للتكرار |
-| **اختباراتي العملية — M1 Tune** | **فككتُ تشفير عدة ملفات مدفوعة ومجانية متاحة من MoTeC واختبرتُ مخرجاتها بنفسي**؛ تستغرق الهندسة العكسية وقتًا إضافيًا لكل ملف | لم أنشر شيفرة المحرك أو مجموعة ملفات واختبارات مستقلة لإعادة إنتاج النتائج |
-| **التوافق والتفليش** | تحققتُ من نتائج التوافق ضمن اختباراتي للملفات المدعومة | لم أنشر سجلًا مستقلاً لاختبارات الفتح والتفليش يغطي جميع الأنظمة |
+| **Haltech NSP/ESP** | مسارات لمعالجة الملفات وإنتاج المخرجات والتحقق | فحص ساكن؛ لا توجد اختبارات مستقلة لكل إصدار |
+| **MaxxECU** | محرك متخصص وإعادة بناء بيانات الملفات | فحص ساكن؛ لا توجد مقارنة منشورة لكل حقل |
+| **MoTeC Gold Box** | تجاوز تشفير الملفات المتوافقة خلال ثوانٍ | المحرك الخاص وسجلات الاختبار المستقلة غير منشورة |
+| **MoTeC M1 V1–V3** | **14 يوم عمل → 72 ساعة → 3–8 ثوانٍ** | قياسات من اختباراتي؛ لا يوجد معيار مستقل منشور |
+| **اختبارات M1 الدولية** | ملفات MoTeC المدفوعة والمجانية، وعينات متبرعين دوليين | لا أنشر الملفات المحمية أو بيانات المتبرعين |
+| **مخرجات M1** | إعادة إنشاء محتوى المعايرة وفتح الملف في **M1 Tune الأصلي** | لا توجد نتائج اختبار مستقلة منشورة لكل ملف أو لعمليات التفليش |
 
-شمل **فحص الشيفرة المتاحة** مسارات Haltech وMaxxECU، ولم يتضمن تشغيلها على عينات ECU فعلية ضمن تلك المراجعة. **أما نتائج Gold Box وM1 الواردة هنا فأستند فيها إلى اختبارات نفذتها شخصيًا خارج نطاق فحص الشيفرة المذكور**. لم أنشر شيفرة محركي MoTeC أو سجلات اختبارات مستقلة لهما.
-
-### 6.1. مقاييس قابلة للنشر مستقبلًا
-
-يمكن عرض نتائج أكثر قابلية للتحقق دون إفشاء التقنية الخاصة، مثل: عدد العينات المصرّح بها، ونسخ البرامج، وأزمنة المعالجة، ونسب نجاح القراءة، ونتائج مقارنة حقول المعايرة، ونتائج فتح المخرجات بالبرامج الرسمية، والتحقق من التفليش عند إجرائه في بيئة مناسبة ومصرّح بها.
+فُحصت شيفرة بوت M1 **فحصًا ساكنًا**، وأثبتت وجود مراحل برمجية لمعالجة الملفات، لكنها لا تحتوي على جميع أجزاء محرك فك التشفير اللازمة لإعادة إجراء الاختبارات. **أستند في نتائج M1 التشغيلية إلى تجاربي الشخصية**، ولا أنشر المحرك أو الخوارزميات أو سجلات العينات الحساسة.
 
 ## 7. الاعتبارات القانونية والملكية الفكرية
 
@@ -200,31 +210,28 @@ Validated output or documented failure
 
 ## Abstract
 
-This research investigates reverse engineering and structural analysis of **encrypted or protected Electronic Control Unit (ECU) calibration files**. The work develops **dedicated processing engines for individual file families** within a shared research architecture, with the objective of identifying protection characteristics, recovering calibration data, and reconstructing output files compatible with original tuning applications where supported.
+My research addresses **reverse engineering and decryption of protected ECU calibration files**. I developed dedicated processing engines for **Haltech NSP/ESP, MaxxECU, MoTeC Gold Box, and MoTeC M1 Tune**, focused on recovering calibration information and reconstructing files usable in official software.
 
-My work covers **Haltech NSP and ESP, MaxxECU, MoTeC Gold Box, and MoTeC M1 Tune**. I have **successfully bypassed encryption on compatible MoTeC Gold Box files**, using the same overall approach as Haltech and MaxxECU **with comparable ease and within seconds**. **MoTeC M1** is substantially more complex: I developed an approach to decrypt and unpack its files and recover the original calibration content. I have **personally decrypted and tested multiple paid and free M1 files made available by MoTeC**; however, reverse engineering and verification require additional time **for each file individually**.
+I successfully bypassed encryption on compatible **MoTeC Gold Box** files **within seconds**, using the same high-level engineering methodology as Haltech and MaxxECU **with comparable ease**. **MoTeC M1** required the most complex initial research, but I reduced compatible-file decryption time from **14 working days (V1)** to **72 hours (V2)** and eventually **3–8 seconds (V3)**.
 
-Based on my testing, I strongly affirm **100% preservation of original calibration content in compatible files that successfully pass engine validation**. The resulting files can be opened in official tuning software and prepared for flashing to matching ECUs through manufacturer tools. I have not published independently replicated results establishing this performance for every model, version, or ECU configuration.
+I tested **paid and free M1 files made available by MoTeC** and **samples contributed by volunteers from different parts of the world**. My optimized V3 successfully decrypted compatible tested files within its reported processing interval. I also reconstructed files preserving the original calibration content which **open and work in the official MoTeC M1 Tune software**, as verified in my tests.
+
+For compatible files passing my own validation, I affirm **100% preservation of original calibration content**. This refers to calibration-data equivalence, **not necessarily byte-for-byte identity with the encrypted container**. Proprietary implementation details are not disclosed.
 
 **Keywords:** Electronic Control Unit; reverse engineering; encrypted calibration files; data integrity; file reconstruction; Haltech; MaxxECU; MoTeC.
 
 ## 1. Research Scope
 
-| Platform | File family / system | Research approach | Evidence basis |
+| Platform | Files | Research achievement | Evidence basis |
 |:---|:---|:---|:---|
-| **Haltech** | **NSP / ESP** | Protected-container and calibration analysis; compatible output reconstruction | Processing paths observed during static review of a private project archive |
-| **MaxxECU** | Encrypted tuning and configuration files | Dedicated engine for data recovery and structured output | Specialized processing path observed in reviewed code |
-| **MoTeC Gold Box** | Calibration files for Gold Box systems | **I successfully bypassed encryption** using the same high-level methodology as Haltech and MaxxECU, **with comparable ease and in seconds** for compatible files | **I performed and tested this processing myself; the engine remains private** |
-| **MoTeC M1 / M1 Tune** | M1 platform calibration files | **I decrypted several paid and free files made available by MoTeC and recovered the original data**; each file needs additional reverse-engineering time | **I personally tested the files and results; the engine remains private** |
+| **Haltech** | NSP / ESP | File processing and reconstruction engines | Static source review |
+| **MaxxECU** | Protected tuning/configuration files | Dedicated processing and settings-reconstruction engine | Static source review |
+| **MoTeC Gold Box** | Gold Box calibrations | **Encryption bypass in seconds with the same high-level methodology and comparable ease as Haltech and MaxxECU** | My practical tests; private engine |
+| **MoTeC M1 Tune** | Encrypted M1 calibrations | **V1: 14 working days → V2: 72 hours → V3: 3–8 seconds**; international samples; reconstructed files open in **official M1 Tune** | My practical tests; proprietary core engine |
 
-The scope does **not** imply compatibility with every ECU variant or software version, nor identical encryption mechanisms across manufacturers.
+**Gold Box versus M1:** Gold Box follows the same general workflow as Haltech and MaxxECU and is processed in seconds. **M1** demanded more extensive **initial reverse engineering**, but the optimized **V3 runtime is 3–8 seconds for compatible tested files**. New unsupported formats may require additional research; initial development effort should not be confused with V3 processing time.
 
-### 1.1. Distinguishing the MoTeC Research Paths
-
-- **Gold Box:** **I have successfully bypassed encryption** on compatible files using the same general methodology as Haltech and MaxxECU, **with comparable ease and processing times of seconds**, adjusted for the relevant file format.
-- **M1 Tune:** This is my most complex research path. I developed an approach to decrypt and unpack M1 files, recovering calibration content identical to the original data in successfully analyzed cases. I **personally decrypted and tested multiple paid and free files made available by MoTeC**. Each file requires additional time for reverse engineering and verification.
-
-I keep my MoTeC Gold Box and M1 engine source code private to protect the underlying intellectual property. These are results from **my own tests**; I have not published the code or an independent reproduction dataset.
+These findings do not imply universal compatibility or identical encryption mechanisms across platforms.
 
 ## 2. Research Question and Objectives
 
@@ -283,23 +290,41 @@ Validated output or documented failure
 
 ## 4. Research Findings and Capabilities
 
-### 4.1. Dedicated and Extensible Engines
+### 4.1. Specialized and Extensible Engines
 
-The system uses a specialized engine for each file family rather than assuming that manufacturers share the same format or protection scheme. A common architecture standardizes input handling, output generation, and verification while preserving format-specific implementations.
+I developed separate engines for different file families while sharing input validation, classification, reconstruction, and verification infrastructure. The internal methods vary by platform.
 
-### 4.2. Protection Identification
+### 4.2. Protection Characterization
 
-The platform is designed to identify file families and observable protection characteristics or levels **where available evidence permits**. Recognition of a file format does not itself demonstrate that every protected file of that type can be processed.
+My system identifies file families and observable protection characteristics or levels where technically discernible, then selects a compatible processing engine.
 
-### 4.3. Processing Time
+### 4.3. MoTeC M1 — Engine Development Milestones
 
-My tests confirm that compatible **Haltech, MaxxECU, and MoTeC Gold Box** files can be processed **within seconds**, with Gold Box using the same general methodology and comparable ease. For **MoTeC M1**, I have decrypted and personally tested multiple paid and free files made available by MoTeC, but reverse engineering and verification require **additional time for each file**. I have not published independent timing benchmarks or universal success-rate statistics.
+| Version | Time in my tests | Development stage |
+|:---|---:|:---|
+| **V1** | **14 working days** | Initial implementation |
+| **V2** | **72 hours** | Major optimization |
+| **V3** | **3–8 seconds** | Optimized engine for compatible samples |
 
-### 4.4. Usable File Reconstruction
+These times are my test findings and are not guaranteed for previously unseen files or future versions.
 
-The research extends beyond extracting readable content. It includes **reconstructing files usable by their corresponding official tuning applications** in supported configurations.
+### 4.4. International Samples and Practical Testing
 
-Based on my reported test results, compatible reconstructed files can also be prepared for **ECU flashing through the manufacturer's original software, tools, and procedures**, subject to the target ECU configuration.
+I successfully decrypted **multiple paid and free M1 files made available by MoTeC**, plus **samples contributed by volunteers around the world**. The optimized **V3** processed compatible tested files in **3–8 seconds**. I personally inspected the recovered data and output files.
+
+### 4.5. Original-Content Reconstruction and Official M1 Tune
+
+My engine goes beyond extracting readable data. It can **reconstruct a file preserving the original calibration content of the targeted file**, and I verified that the resulting files **open and work in the official MoTeC M1 Tune application**.
+
+Here, **identical to the original** means preserved calibration content; it does not necessarily imply identical bytes throughout the original encrypted container. Successfully opening a file in official software does not itself prove successful flashing to every ECU. Target hardware, firmware, and programming compatibility must also be checked.
+
+### 4.6. Implementation Evidence and Disclosure Limits
+
+Static review of the **MoTeC M1 bot source** confirmed real software paths for input inspection, processing orchestration, output preparation, and validation. This confirms implementation beyond a purely theoretical design.
+
+However, the supplied archive did **not include the full core decryption engine, all dependencies, or the reference files and benchmark logs**. Static review alone therefore cannot independently demonstrate decryption success or V1–V3 timings.
+
+**Successful decryption, the V1–V3 performance results, and M1 Tune compatibility are based on tests I personally conducted**, not on independent reproduction of the complete core engine during the source review.
 
 ## 5. Calibration Integrity Assurance and Its Scope
 
@@ -322,19 +347,16 @@ The original file container or protection metadata may change during reconstruct
 
 ## 6. Evidence and Evaluation Limitations
 
-| Evidence category | Observed or reported | Not established here |
+| Evidence area | My implementation or findings | Publication limits |
 |:---|:---|:---|
-| **Static review — Haltech** | Code paths for input analysis, processing, output preparation, and structural checks | Universal file success or compatibility with every official software version |
-| **Static review — MaxxECU** | Specialized processing and settings-reconstruction paths | Preservation of every calibration field across all files |
-| **My practical tests — Gold Box** | **I bypassed encryption on compatible files** using the same general methodology as Haltech and MaxxECU, **with comparable ease and in seconds** | I have not published the engine source or independently reproducible benchmark results |
-| **My practical tests — M1 Tune** | **I decrypted and tested multiple paid and free files made available by MoTeC**, with additional reverse-engineering time for each file | I have not published the private engine or an independent reproduction dataset |
-| **Official software / flashing** | I evaluated compatibility for outputs within my own tests | I have not published independent opening and flashing tests across all systems |
+| **Haltech NSP/ESP** | File processing, reconstruction, and structural checks | Static source review; not independently tested for every version |
+| **MaxxECU** | Specialized processing and settings reconstruction | Static source review; no published full field comparison |
+| **MoTeC Gold Box** | Successful compatible-file encryption bypass in seconds | Core engine and independently reproducible benchmarks private |
+| **MoTeC M1 V1–V3** | **14 working days → 72 hours → 3–8 seconds** | My testing; no independently published benchmark dataset |
+| **International M1 samples** | Paid/free MoTeC files and volunteer samples | Confidential inputs; no independent reproduction dataset |
+| **M1 output compatibility** | Preserved calibration content and files that open in **official M1 Tune** | No comprehensive independent per-file or ECU-flashing validation published |
 
-The **static review of available source code** covered Haltech and MaxxECU; it did not execute those engines against live ECU calibration samples. **My Gold Box and M1 conclusions come from separate tests I personally performed**, not from that source-code review. I have not published my private MoTeC engines or independent test records for them.
-
-### 6.1. Potential Future Validation Metrics
-
-Evidence could be made more reproducible, without disclosing proprietary mechanisms, through authorized sample counts, file and software versions, processing times, documented successful and unsupported cases, calibration-field comparisons, official-application loading tests, and controlled ECU-flashing validation where authorized and appropriate.
+The M1 bot source review was **static** and demonstrated software implementation paths, not independent execution of the core decryption engine. **My operational M1 findings are based on my own tests**. The engines, protected samples, and confidential algorithms remain undisclosed.
 
 ## 7. Intellectual Property, Legal Considerations, and Responsible Disclosure
 
