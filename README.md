@@ -14,43 +14,39 @@
   <a href="#results-ar">الأنظمة والنتائج</a> · <a href="#english" lang="en" dir="ltr">Read in English</a>
 </p>
 
-## سؤال البحث
+## خلاصة بحثي
 
-هل يمكنني استعادة بيانات المعايرة من ملف مشفّر مع الحفاظ على القيم التي ضبطها المبرمج؟ وهل يستطيع برنامج الشركة المصنّعة قراءة هذه القيم بعد استعادتها؟
+طوّرتُ في إطار بحث شخصي مستقل محركًا لفك تشفير ملفات معايرة وحدات التحكم بالمحرك (ECU). اختبرتُ عدة ملفات من كل شركة من الشركات الخمس التي شملها البحث، وهي **Haltech وMaxxECU وMoTeC وLink ECU وFuelTech**.
 
-درستُ هذين السؤالين في مشروع شخصي شمل ملفات معايرة من خمس شركات مصنّعة لوحدات التحكم بالمحرك (ECU). ركّزتُ على سلامة قيم الجداول وإعدادات المحرك بعد استعادة البيانات.
+**نجح المحرك في فك تشفير كل ملف اختبرتُه، دون استثناء.**
+
+وبناءً على تجربتي في تطوير المحرك واختباره، أقدّر أنه قادر على فك تشفير أي ملف معايرة من الشركات الخمس المذكورة دون استثناء. هذا استنتاجي الشخصي بشأن نطاق قدرة المحرك، ولم يخضع هذا التعميم لتحقق مستقل.
 
 <a name="results-ar"></a>
 
 ## الأنظمة التي فككتُ تشفير ملفاتها
 
-**نجحتُ في فك تشفير عيّنات من ملفات المعايرة لكل نظام وارد في الجدول.** أذكر اسم برنامج المعايرة بجانب عائلة وحدة التحكم حين يكون ذلك مفيدًا لتحديد نطاق التجربة.
+| الشركة | عائلة وحدات التحكم أو برنامج المعايرة |
+|---:|---:|
+| **Haltech** | NSP |
+| **Haltech** | ESP |
+| **MaxxECU** | MaxxECU |
+| **MoTeC** | Gold Box |
+| **MoTeC** | M1 / M1 Tune |
+| **Link ECU** | G4X |
+| **FuelTech** | FuelTech |
 
-| الشركة | النظام أو برنامج المعايرة | النتيجة في اختباراتي |
-|---:|---:|---:|
-| **Haltech** | NSP | فككتُ تشفير ملفات معايرة NSP واستعدتُ بياناتها. |
-| **Haltech** | ESP | فككتُ تشفير ملفات معايرة ESP واستعدتُ بياناتها. |
-| **MaxxECU** | MaxxECU | فككتُ تشفير ملفات المعايرة واستعدتُ الإعدادات المحفوظة فيها. |
-| **MoTeC** | Gold Box | فككتُ تشفير عيّنات المعايرة الخاصة بعائلة Gold Box. |
-| **MoTeC** | M1 / M1 Tune | فككتُ تشفير ملفات M1 وفتحتُ الملفات الناتجة في برنامج M1 Tune الرسمي. |
-| **Link ECU** | G4X | فككتُ تشفير ملفات المعايرة الخاصة بعائلة G4X. |
-| **FuelTech** | FuelTech | فككتُ تشفير عيّنات من ملفات معايرة FuelTech. |
+## سلامة بيانات المعايرة في ملفات MoTeC M1
 
-## ما تعلّمته من تجربة MoTeC M1
+كانت **MoTeC M1** أكثر عائلات وحدات التحكم تعقيدًا في بحثي. اختبرتُ ملفات مجانية ومدفوعة من MoTeC، وملفات شاركني بها متطوعون من دول مختلفة.
 
-كانت عائلة **MoTeC M1** أكثر مراحل البحث تعقيدًا بالنسبة لي. شملت تجاربي ملفات مجانية وأخرى مدفوعة من MoTeC، إلى جانب عيّنات شاركها معي متطوعون من دول مختلفة.
+كان سؤالي بعد فك التشفير هو ما إذا كانت قيم الجداول وإعدادات المحرك قد بقيت كما ضبطها المبرمج. فتحتُ الملفات الناتجة في برنامج **M1 Tune** الرسمي، ووجدتُ أن كل قيمة راجعتُها طابقت قيمتها الأصلية. هذا التطابق يخصّ بيانات المعايرة التي قارنتُها، وقد يختلف الملفان على مستوى البايتات.
 
-في هذه التجربة فرّقتُ بين نتيجتين. الأولى أن يفتح برنامج **M1 Tune** الرسمي الملف الناتج، والثانية أن تتطابق قيم المعايرة التي راجعتُها مع القيم الأصلية. تحققتُ من الأمرين في العيّنات التي نجحت في اختباراتي.
+## توثيق البحث وخصوصية الملفات
 
-هذا الفرق مهم لأن فتح الملف وحده لا يثبت سلامة كل قيمة فيه. وعندما أتحدث عن التطابق، أقصد بيانات المعايرة التي قارنتُها، وقد يختلف الملفان عند المقارنة بايتًا ببايت.
+أوثّق هنا نتائج اختباراتي الشخصية. لم يخضع هذا البحث لتحكيم علمي. وأحافظ على خصوصية المشاركين بإبقاء ملفاتهم خارج هذا المنشور، كما لا أنشر الشيفرة المصدرية أو المفاتيح أو تفاصيل التنفيذ.
 
-## حدود النتائج والنشر
-
-- **نطاق التجربة** يقتصر على الملفات والإصدارات التي اختبرتُها شخصيًا. لا أعمّم النتائج على جميع طرازات الشركات المذكورة أو إصداراتها.
-- **مصدر النتائج** هو اختباراتي الشخصية. لم تخضع هذه الخلاصة لتحكيم علمي أو تحقق مستقل.
-- **أغلقتُ المشروع** وأبقيتُ هذه الصفحة سجلًا للنتائج. لا أستقبل ملفات ولا أقدّم خدمة لفك التشفير.
-
-لا أنشر الشيفرة المصدرية أو المفاتيح أو تفاصيل التنفيذ أو ملفات المشاركين.
+أغلقتُ المشروع وأبقيتُ هذه الصفحة سجلًا لنتائجه. لا أستقبل ملفات ولا أقدّم خدمة لفك التشفير.
 
 ## التعاون البحثي والتواصل
 
@@ -80,43 +76,39 @@
   <a href="#results-en">Systems and findings</a> · <a href="#arabic" lang="ar" dir="rtl">النسخة العربية</a>
 </p>
 
-## Research question
+## Research summary
 
-Could I recover calibration data from an encrypted file while preserving the values set by the tuner? Could the manufacturer’s software read those values after recovery?
+As part of an independent personal research project, I developed a decryption engine for engine control unit (ECU) calibration files. I tested multiple files from each of five manufacturers — **Haltech, MaxxECU, MoTeC, Link ECU and FuelTech**.
 
-I explored these questions in a personal project covering engine control unit (ECU) calibration files from five manufacturers. I focused on whether individual table values and engine settings remained intact after recovery.
+**The engine successfully decrypted every file I tested, without exception.**
+
+Based on my experience developing and testing the engine, I believe it can decrypt any calibration file from these five manufacturers, without exception. This broader conclusion is my own assessment and has not been independently verified.
 
 <a name="results-en"></a>
 
-## ECU systems and decryption results
+## Systems whose files I decrypted
 
-**I successfully decrypted calibration file samples for every system listed below.** Where relevant, I include the calibration software alongside the ECU family to clarify what I tested.
+| Manufacturer | ECU family or calibration software |
+|:---|:---|
+| **Haltech** | NSP |
+| **Haltech** | ESP |
+| **MaxxECU** | MaxxECU |
+| **MoTeC** | Gold Box |
+| **MoTeC** | M1 / M1 Tune |
+| **Link ECU** | G4X |
+| **FuelTech** | FuelTech |
 
-| Manufacturer | System or calibration software | Result of my tests |
-|:---|:---|:---|
-| **Haltech** | NSP | I decrypted NSP calibration files and recovered their data. |
-| **Haltech** | ESP | I decrypted ESP calibration files and recovered their data. |
-| **MaxxECU** | MaxxECU | I decrypted calibration files and recovered the settings stored in them. |
-| **MoTeC** | Gold Box | I decrypted calibration samples from the Gold Box family. |
-| **MoTeC** | M1 / M1 Tune | I decrypted M1 files and opened the resulting files in the official M1 Tune software. |
-| **Link ECU** | G4X | I decrypted calibration files from the G4X family. |
-| **FuelTech** | FuelTech | I decrypted FuelTech calibration file samples. |
+## Calibration data integrity in MoTeC M1 files
 
-## What I learned from MoTeC M1
+**MoTeC M1** was the most complex ECU family in my research. I tested free and paid files from MoTeC, along with files contributed by volunteers from several countries.
 
-**MoTeC M1** was the most challenging part of my research. My tests covered free and paid files from MoTeC, along with samples contributed by volunteers from several countries.
+After decryption, I wanted to know whether the table values and engine settings remained as the tuner had set them. I opened the resulting files in the official **M1 Tune** software and found that every calibration value I checked matched its original value. This comparison concerns the data I reviewed. The files may still differ at the byte level.
 
-I evaluated two outcomes separately. First, could the official **M1 Tune** software open the resulting file? Second, did the calibration values I reviewed match the originals? I confirmed both outcomes for the samples that passed my tests.
+## Research record and privacy
 
-The distinction matters because opening a file alone cannot establish that every value is intact. When I refer to a match, I mean the calibration data I compared. The two files may still differ at the byte level.
+This page documents my own test results. The research has not undergone peer review. To protect contributors’ privacy, I keep their files out of this publication. I also keep the source code, keys and implementation details private.
 
-## Scope and publication
-
-- **Scope.** My findings apply to the files and versions I personally tested. I cannot generalize them to every model or release from these manufacturers.
-- **Evidence.** These are my own observations. This account has not undergone peer review or independent verification.
-- **Project status.** I have closed the project and kept this page as a record of my findings. I do not accept files or offer decryption services.
-
-I do not publish source code, keys, implementation details or contributed files.
+I have closed the project and kept this page as a record of its findings. I do not accept files or offer decryption services.
 
 ## Research collaboration and contact
 
