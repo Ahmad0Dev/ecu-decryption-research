@@ -52,7 +52,13 @@
 
 لا أنشر الشيفرة المصدرية أو المفاتيح أو تفاصيل التنفيذ أو ملفات المشاركين.
 
-**أحمد الخالدي** · [موقعي الشخصي](https://ahmad0dev.github.io/) · [العودة إلى أعلى الصفحة](#arabic)
+## التعاون البحثي والتواصل
+
+باب التعاون البحثي مفتوح مع الشركات المهتمة بحماية ملفات المعايرة والحفاظ على سلامة بياناتها، بما فيها الشركات المصنّعة لوحدات التحكم بالمحرك.
+
+لمناقشة فرص التعاون، يمكنكم التواصل معي عبر [صفحتي الشخصية](https://ahmad0dev.github.io/).
+
+**أحمد الخالدي** · [العودة إلى أعلى الصفحة](#arabic)
 
 </div>
 
@@ -112,6 +118,12 @@ The distinction matters because opening a file alone cannot establish that every
 
 I do not publish source code, keys, implementation details or contributed files.
 
-**Ahmed Al-Khaldi** · [Personal website](https://ahmad0dev.github.io/) · [Back to the English section](#english)
+## Research collaboration and contact
+
+I welcome research collaborations with ECU manufacturers and other companies interested in protecting calibration files and preserving the integrity of their data.
+
+To discuss a potential collaboration, please contact me through [my personal website](https://ahmad0dev.github.io/).
+
+**Ahmed Al-Khaldi** · [Back to the English section](#english)
 
 </div>
